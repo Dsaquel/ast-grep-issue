@@ -1,0 +1,16 @@
+ruleDirs:
+  - rules
+
+languageInjections:
+  - hostLanguage: html
+    rule:
+      pattern:
+        context: '<div $V="$CONTENT">'
+        selector: attribute_value
+      inside:
+        kind: attribute
+        stopBy: end
+        has:
+          kind: attribute_name
+          regex: ^(?::|@|v-)
+    injected: typescript
